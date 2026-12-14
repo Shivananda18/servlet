@@ -17,6 +17,8 @@ public class RepairServlet extends GenericServlet {
     public void service(ServletRequest servletRequest, ServletResponse servletResponse) throws ServletException, IOException {
 
         System.out.println("service in Repair Servlet....");
+
+        System.out.println("servlet parameters");
         HttpServletRequest httpServletRequest=(HttpServletRequest) servletRequest;
         String id=httpServletRequest.getParameter("id");
         System.out.println("id : "+id);
@@ -24,6 +26,7 @@ public class RepairServlet extends GenericServlet {
         System.out.println("issue"+issue);
         java.lang.String feedback =httpServletRequest.getParameter("feedback");
         System.out.println("feedback : "+feedback);
+
 
     }
 }
