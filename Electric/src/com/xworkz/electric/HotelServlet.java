@@ -19,6 +19,8 @@ public class HotelServlet extends GenericServlet {
     public void service(ServletRequest servletRequest, ServletResponse servletResponse) throws ServletException, IOException {
 
         String hotelId =servletRequest.getParameter("hotelId");
+
+        int id=Integer.parseInt(hotelId);
         String hotelName =servletRequest.getParameter("hotelName");
         String hotelCity =servletRequest.getParameter("hotelCity");
         String hotelArea =servletRequest.getParameter("hotelArea");
