@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shipping Address</title>
+</head>
+<body>
+<h2>Shipping Address</h2>
+<form action="/save-address">
+
+    <div>
+        <label for="fullName">Recipient Full Name:</label><br>
+        <input type="text" id="fullName" name="fullName" required>
+    </div><br>
+
+    <div>
+        <label for="mobile">Mobile Number:</label><br>
+        <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+    </div><br>
+
+    <div>
+        <label for="alternateMobile">Alternate Mobile Number:</label><br>
+        <input type="tel" id="alternateMobile" name="alternateMobile" pattern="[0-9]{10}" placeholder="Optional 10-digit number">
+    </div><br>
+
+    <div>
+        <label for="email">Email Address:</label><br>
+        <input type="email" id="email" name="email" required>
+    </div><br>
+
+    <div>
+        <label for="street">Street / House No.:</label><br>
+        <input type="text" id="street" name="street" required>
+    </div><br>
+
+    <div>
+        <label for="buildingName">Building / Apartment Name:</label><br>
+        <input type="text" id="buildingName" name="buildingName">
+    </div><br>
+
+    <div>
+        <label for="area">Area / Locality:</label><br>
+        <input type="text" id="area" name="area" required>
+    </div><br>
+
+    <div>
+        <label for="landmark">Landmark:</label><br>
+        <input type="text" id="landmark" name="landmark" placeholder="e.g., Near Metro Station">
+    </div><br>
+
+    <div>
+        <label for="city">City / Town:</label><br>
+        <input type="text" id="city" name="city" required>
+    </div><br>
+
+    <div>
+        <label for="district">District:</label><br>
+        <input type="text" id="district" name="district" required>
+    </div><br>
+
+    <div>
+        <label for="state">State:</label><br>
+        <input type="text" id="state" name="state" required>
+    </div><br>
+
+    <div>
+        <label for="pinCode">PIN Code:</label><br>
+        <input type="text" id="pinCode" name="pinCode" pattern="[0-9]{6}" placeholder="6-digit PIN code" required>
+    </div><br>
+
+    <div>
+        <label>Address Type:</label><br>
+        <label><input type="radio" name="addressType" value="Home" required> Home</label>
+        <label><input type="radio" name="addressType" value="Office"> Office / Work</label>
+        <label><input type="radio" name="addressType" value="Other"> Other</label>
+    </div><br>
+
+    <div>
+        <label for="deliveryInstructions">Delivery Instructions:</label><br>
+        <textarea id="deliveryInstructions" name="deliveryInstructions" rows="3" cols="30" placeholder="e.g., Leave at security gate"></textarea>
+    </div><br>
+
+    <div>
+        <label><input type="checkbox" name="defaultAddress" value="true"> Set as Default Shipping Address</label>
+    </div><br>
+
+    <button type="submit">Save Address</button>
+</form>
+</body>
+</html>
