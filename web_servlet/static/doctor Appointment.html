@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Appointment</title>
+</head>
+<body>
+<h2>Book Doctor Appointment</h2>
+<form action="/book-appointment">
+
+    <!-- 1 -->
+    <div>
+        <label for="patientName">Patient Name:</label><br>
+        <input type="text" id="patientName" name="patientName" required>
+    </div><br>
+
+    <!-- 2 -->
+    <div>
+        <label for="age">Age:</label><br>
+        <input type="number" id="age" name="age" required>
+    </div><br>
+
+    <!-- 3 -->
+    <div>
+        <label>Gender:</label><br>
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+    </div><br>
+
+    <!-- 4 -->
+    <div>
+        <label for="phoneNumber">Phone Number:</label><br>
+        <input type="tel" id="phoneNumber" name="phoneNumber" required>
+    </div><br>
+
+    <!-- 5 -->
+    <div>
+        <label for="email"> Email Address:</label><br>
+        <input type="email" id="email" name="email">
+    </div><br>
+
+    <!-- 6 -->
+    <div>
+        <label for="city">City:</label><br>
+        <input type="text" id="city" name="city">
+    </div><br>
+
+    <!-- 7 -->
+    <div>
+        <label for="bloodGroup">Blood Group:</label><br>
+        <input type="text" id="bloodGroup" name="bloodGroup">
+    </div><br>
+
+    <!-- 8 -->
+    <div>
+        <label for="department">Department:</label><br>
+        <select id="department" name="department" required>
+            <option value="General">General Medicine</option>
+            <option value="Dental">Dental</option>
+            <option value="Dermatology">Dermatology</option>
+            <option value="Orthopedics">Orthopedics</option>
+        </select>
+    </div><br>
+
+    <!-- 9 -->
+    <div>
+        <label for="doctorName">Preferred Doctor Name:</label><br>
+        <input type="text" id="doctorName" name="doctorName">
+    </div><br>
+
+    <!-- 10 -->
+    <div>
+        <label for="appointmentSlot">Preferred Date & Time:</label><br>
+        <input type="datetime-local" id="appointmentSlot" name="appointmentSlot" required>
+    </div><br>
+
+    <!-- 11 -->
+    <div>
+        <label>Visit Type:</label><br>
+        <label><input type="radio" name="visitType" value="First Visit" required> First Visit</label>
+        <label><input type="radio" name="visitType" value="Follow Up"> Follow-Up</label>
+    </div><br>
+
+    <!-- 12 -->
+    <div>
+        <label>Consultation Mode:</label><br>
+        <label><input type="radio" name="consultationMode" value="In-Person" required> In-Person</label>
+        <label><input type="radio" name="consultationMode" value="Online"> Online Video</label>
+    </div><br>
+
+    <!-- 13 -->
+    <div>
+        <label for="allergies">Known Allergies (if any):</label><br>
+        <input type="text" id="allergies" name="allergies">
+    </div><br>
+
+    <!-- 14 -->
+    <div>
+        <label for="insuranceId">Insurance / Health Card ID:</label><br>
+        <input type="text" id="insuranceId" name="insuranceId">
+    </div><br>
+
+    <!-- 15 -->
+    <div>
+        <label for="symptoms">Symptoms / Reason for Visit:</label><br>
+        <textarea id="symptoms" name="symptoms" rows="3" cols="30"></textarea>
+    </div><br>
+
+    <button type="submit">Confirm Appointment</button>
+</form>
+</body>
+</html>
