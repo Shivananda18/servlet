@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gym Membership</title>
+</head>
+<body>
+<h2>Gym Membership Registration</h2>
+<form action="/join-gym">
+
+    <!-- 1 -->
+    <div>
+        <label for="memberName"> Member Full Name:</label><br>
+        <input type="text" id="memberName" name="memberName" required>
+    </div><br>
+
+    <!-- 2 -->
+    <div>
+        <label for="age">Age:</label><br>
+        <input type="number" id="age" name="age" required>
+    </div><br>
+
+    <!-- 3 -->
+    <div>
+        <label> Gender:</label><br>
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+    </div><br>
+
+    <!-- 4 -->
+    <div>
+        <label for="mobile"> Mobile Number:</label><br>
+        <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+    </div><br>
+
+    <!-- 5 -->
+    <div>
+        <label for="email">Email Address:</label><br>
+        <input type="email" id="email" name="email" required>
+    </div><br>
+
+    <!-- 6 -->
+    <div>
+        <label for="city"> City:</label><br>
+        <input type="text" id="city" name="city">
+    </div><br>
+
+    <!-- 7 -->
+    <div>
+        <label for="height">Height (in cm):</label><br>
+        <input type="number" id="height" name="height">
+    </div><br>
+
+    <!-- 8 -->
+    <div>
+        <label for="weight">Weight (in kg):</label><br>
+        <input type="number" id="weight" name="weight">
+    </div><br>
+
+    <!-- 9 -->
+    <div>
+        <label for="fitnessGoal">Fitness Goal:</label><br>
+        <input type="text" id="fitnessGoal" name="fitnessGoal" placeholder="e.g., Weight Loss, Muscle Gain">
+    </div><br>
+
+    <!-- 10 -->
+    <div>
+        <label for="plan">Membership Plan:</label><br>
+        <select id="plan" name="plan" required>
+            <option value="">-- Choose Plan --</option>
+            <option value="Monthly">1 Month Plan</option>
+            <option value="Quarterly">3 Months Plan</option>
+            <option value="Half-Yearly">6 Months Plan</option>
+            <option value="Annual">1 Year Plan</option>
+        </select>
+    </div><br>
+
+    <!-- 11 -->
+    <div>
+        <label>Preferred Workout Slot:</label><br>
+        <label><input type="radio" name="batch" value="Morning" required> Morning (6 AM - 10 AM)</label><br>
+        <label><input type="radio" name="batch" value="Evening"> Evening (5 PM - 9 PM)</label>
+    </div><br>
+
+    <!-- 12 -->
+    <div>
+        <label for="startDate"> Start Date:</label><br>
+        <input type="date" id="startDate" name="startDate" required>
+    </div><br>
+
+    <!-- 13 -->
+    <div>
+        <label for="emergencyContact">Emergency Contact Number:</label><br>
+        <input type="tel" id="emergencyContact" name="emergencyContact" pattern="[0-9]{10}" placeholder="10-digit mobile number">
+    </div><br>
+
+    <!-- 14 -->
+    <div>
+        <label for="medicalConditions">Any Medical Conditions / Injuries:</label><br>
+        <textarea id="medicalConditions" name="medicalConditions" rows="3" cols="30"></textarea>
+    </div><br>
+
+    <!-- 15 -->
+    <div>
+        <label><input type="checkbox" name="personalTrainer" value="yes">Add Personal Trainer</label>
+    </div><br>
+
+    <button type="submit">Join Gym</button>
+</form>
+</body>
+</html>
