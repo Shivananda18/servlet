@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Feedback</title>
+</head>
+<body>
+<h2>Customer Feedback</h2>
+<form action="/feedback">
+
+    <div>
+        <label>Full Name:</label><br>
+        <input type="text" name="fullName" required>
+    </div><br>
+
+    <div>
+        <label>Email:</label><br>
+        <input type="email" name="email" required>
+    </div><br>
+
+    <div>
+        <label>Phone Number:</label><br>
+        <input type="tel" name="phoneNumber">
+    </div><br>
+
+    <div>
+        <label>City:</label><br>
+        <input type="text" name="city">
+    </div><br>
+
+    <div>
+        <label>Age:</label><br>
+        <input type="number" name="age">
+    </div><br>
+
+    <div>
+        <label>Visit Date:</label><br>
+        <input type="date" name="visitDate">
+    </div><br>
+
+
+    <div>
+        <label>Order ID:</label><br>
+        <input type="text" name="orderId">
+    </div><br>
+
+
+    <div>
+        <label>Product Name:</label><br>
+        <input type="text" name="productName">
+    </div><br>
+
+    <div>
+        <label>Overall Experience Rating:</label><br>
+        <label><input type="radio" name="rating" value="5" required> 5 (Excellent)</label><br>
+        <label><input type="radio" name="rating" value="4"> 4 (Good)</label><br>
+        <label><input type="radio" name="rating" value="3"> 3 (Average)</label><br>
+        <label><input type="radio" name="rating" value="2"> 2 (Poor)</label><br>
+        <label><input type="radio" name="rating" value="1"> 1 (Very Poor)</label>
+    </div><br>
+
+    <div>
+        <label>What did you like? (Select all that apply):</label><br>
+        <label><input type="checkbox" name="likes" value="Speed"> Speed</label><br>
+        <label><input type="checkbox" name="likes" value="Design"> Design</label><br>
+        <label><input type="checkbox" name="likes" value="Support"> Support</label>
+    </div><br>
+
+    <div>
+        <label>Would you recommend us?</label><br>
+        <label><input type="radio" name="recommend" value="Yes" required> Yes</label>
+        <label><input type="radio" name="recommend" value="No"> No</label>
+    </div><br>
+
+    <div>
+        <label>Would you buy from us again?</label><br>
+        <label><input type="radio" name="buyAgain" value="Yes" required> Yes</label>
+        <label><input type="radio" name="buyAgain" value="No"> No</label>
+    </div><br>
+
+    <!-- 13 -->
+    <div>
+        <label>Favorite Feature:</label><br>
+        <input type="text" name="favoriteFeature">
+    </div><br>
+
+    <!-- 14 -->
+    <div>
+        <label> Any Suggestions:</label><br>
+        <input type="text" name="suggestions">
+    </div><br>
+
+    <!-- 15 -->
+    <div>
+        <label>Additional Comments:</label><br>
+        <textarea name="comments" rows="3" cols="30"></textarea>
+    </div><br>
+
+    <button type="submit">Submit Feedback</button>
+</form>
+</body>
+</html>
