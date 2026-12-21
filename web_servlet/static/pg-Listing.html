@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add PG Accommodation</title>
+</head>
+<body>
+<h2>Add PG Accommodation</h2>
+<form action="/add-pg">
+
+    <div>
+        <label for="pgName">PG Name:</label><br>
+        <input type="text" id="pgName" name="pgName" required>
+    </div><br>
+
+    <div>
+        <label for="ownerName">Owner Name:</label><br>
+        <input type="text" id="ownerName" name="ownerName" required>
+    </div><br>
+
+    <div>
+        <label for="phoneNumber">Phone Number:</label><br>
+        <input type="tel" id="phoneNumber" name="phoneNumber" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+    </div><br>
+
+    <div>
+        <label for="email">Email Address:</label><br>
+        <input type="email" id="email" name="email" required>
+    </div><br>
+
+    <div>
+        <label for="address">Street Address:</label><br>
+        <input type="text" id="address" name="address" required>
+    </div><br>
+
+    <div>
+        <label for="area">Area / Locality:</label><br>
+        <input type="text" id="area" name="area" placeholder="e.g., Rajajinagar, BTM Layout" required>
+    </div><br>
+
+    <div>
+        <label for="city">City:</label><br>
+        <input type="text" id="city" name="city" value="Bengaluru" required>
+    </div><br>
+
+    <div>
+        <label for="pincode">Pincode:</label><br>
+        <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" placeholder="6-digit pincode" required>
+    </div><br>
+
+    <div>
+        <label for="pgType">PG Type:</label><br>
+        <select id="pgType" name="pgType" required>
+            <option value="">-- Select Type --</option>
+            <option value="Gents">Gents PG</option>
+            <option value="Ladies">Ladies PG</option>
+            <option value="Co-living">Co-living</option>
+        </select>
+    </div><br>
+
+    <div>
+        <label for="sharingType">Sharing Type:</label><br>
+        <select id="sharingType" name="sharingType" required>
+            <option value="1">Single Sharing</option>
+            <option value="2">2 Sharing</option>
+            <option value="3">3 Sharing</option>
+            <option value="4">4 Sharing</option>
+        </select>
+    </div><br>
+
+    <div>
+        <label for="monthlyRent">Monthly Rent (₹):</label><br>
+        <input type="number" id="monthlyRent" name="monthlyRent" min="1000" step="500" required>
+    </div><br>
+
+    <div>
+        <label for="securityDeposit">Security Deposit (₹):</label><br>
+        <input type="number" id="securityDeposit" name="securityDeposit" min="0" step="500" required>
+    </div><br>
+
+    <div>
+        <label>Food Included:</label><br>
+        <label><input type="radio" name="foodIncluded" value="Yes" required> Yes</label>
+        <label><input type="radio" name="foodIncluded" value="No"> No</label>
+    </div><br>
+
+    <div>
+        <label for="availableBeds">Available Beds:</label><br>
+        <input type="number" id="availableBeds" name="availableBeds" min="0" required>
+    </div><br>
+
+    <div>
+        <label for="amenities">Additional Amenities / Rules:</label><br>
+        <textarea id="amenities" name="amenities" rows="3" cols="30" placeholder="e.g., Wi-Fi, Washing Machine, Power Backup"></textarea>
+    </div><br>
+
+    <button type="submit">Save PG Details</button>
+</form>
+</body>
+</html>
