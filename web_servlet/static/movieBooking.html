@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Booking</title>
+</head>
+<body>
+<h2>Book Movie Tickets</h2>
+<form action="/book-ticket">
+
+    <div>
+        <label for="customerName">Customer Name:</label><br>
+        <input type="text" id="customerName" name="customerName" required>
+    </div><br>
+
+    <div>
+        <label for="mobile">Mobile Number:</label><br>
+        <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+    </div><br>
+
+    <div>
+        <label for="email">Email Address:</label><br>
+        <input type="email" id="email" name="email" required>
+    </div><br>
+
+    <div>
+        <label for="city">City:</label><br>
+        <input type="text" id="city" name="city" placeholder="e.g., Bengaluru" required>
+    </div><br>
+
+    <div>
+        <label for="theatreName">Theatre Name:</label><br>
+        <input type="text" id="theatreName" name="theatreName" placeholder="e.g., PVR Orion Mall" required>
+    </div><br>
+
+    <div>
+        <label for="movieName">Select Movie:</label><br>
+        <select id="movieName" name="movieName" required>
+            <option value="Ramayana">Ramayana</option>
+            <option value="KGF">KGF</option>
+            <option value="RDX">RDX</option>
+        </select>
+    </div><br>
+
+    <div>
+        <label for="language">Language:</label><br>
+        <select id="language" name="language" required>
+            <option value="Kannada">Kannada</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Malayalam">Malayalam</option>
+            <option value="English">English</option>
+        </select>
+    </div><br>
+
+    <div>
+        <label>Format:</label><br>
+        <label><input type="radio" name="format" value="2D" required> 2D</label>
+        <label><input type="radio" name="format" value="3D"> 3D</label>
+        <label><input type="radio" name="format" value="IMAX"> IMAX</label>
+    </div><br>
+
+    <div>
+        <label for="showDate">Show Date:</label><br>
+        <input type="date" id="showDate" name="showDate" required>
+    </div><br>
+
+    <div>
+        <label for="showTime">Show Time:</label><br>
+        <input type="time" id="showTime" name="showTime" required>
+    </div><br>
+
+    <div>
+        <label for="seatCategory">Seat Category:</label><br>
+        <select id="seatCategory" name="seatCategory" required>
+            <option value="Normal">Normal</option>
+            <option value="Executive">Executive</option>
+            <option value="VIP">VIP / Recliner</option>
+        </select>
+    </div><br>
+
+    <div>
+        <label for="seatCount">Number of Seats:</label><br>
+        <input type="number" id="seatCount" name="seatCount" min="1" max="10" value="1" required>
+    </div><br>
+
+    <div>
+        <label for="seatNumbers">Preferred Seat Numbers:</label><br>
+        <input type="text" id="seatNumbers" name="seatNumbers" placeholder="e.g., G5, G6">
+    </div><br>
+
+    <div>
+        <label for="paymentMode">Payment Mode:</label><br>
+        <select id="paymentMode" name="paymentMode" required>
+            <option value="UPI">UPI</option>
+            <option value="Card">Credit / Debit Card</option>
+            <option value="NetBanking">Net Banking</option>
+        </select>
+    </div><br>
+
+    <div>
+        <label><input type="checkbox" name="addSnacks" value="yes"> Add Popcorn & Cold Drink Combo</label>
+    </div><br>
+
+    <button type="submit">Proceed to Book</button>
+</form>
+</body>
+</html>
