@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Search</title>
+</head>
+<body>
+<h2>Search Products</h2>
+<form action="/search">
+
+    <div>
+        <label for="q">search:</label><br>
+        <input type="text" id="q" name="q" placeholder="Search electronics, books, fashion...">
+    </div><br>
+
+    <div>
+        <label for="category">Category:</label><br>
+        <select id="category" name="category">
+            <option value="">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Books">Books</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home">Home & Kitchen</option>
+        </select>
+    </div><br>
+
+    <div>
+        <label for="subCategory">Sub-Category:</label><br>
+        <input type="text" id="subCategory" name="subCategory" placeholder="e.g., Mobiles, Laptops">
+    </div><br>
+
+    <div>
+        <label for="brand">Brand Name:</label><br>
+        <input type="text" id="brand" name="brand" placeholder="e.g., Samsung, Apple, Sony">
+    </div><br>
+
+    <div>
+        <label for="minPrice">Min Price (₹):</label><br>
+        <input type="number" id="minPrice" name="minPrice" min="0" step="100" placeholder="0">
+    </div><br>
+
+    <div>
+        <label for="maxPrice">Max Price (₹):</label><br>
+        <input type="range" id="maxPrice" name="maxPrice" min="500" max="50000" step="500" value="5000">
+    </div><br>
+
+    <div>
+        <label for="minDiscount">Minimum Discount (%):</label><br>
+        <input type="number" id="minDiscount" name="minDiscount" min="0" max="90" step="5" placeholder="e.g., 10">
+    </div><br>
+
+    <div>
+        <label for="minRating">Minimum Customer Rating:</label><br>
+        <select id="minRating" name="minRating">
+            <option value="">Any Rating</option>
+            <option value="4">4★ & above</option>
+            <option value="3">3★ & above</option>
+            <option value="2">2★ & above</option>
+        </select>
+    </div><br>
+
+    <div>
+        <label for="color">Color:</label><br>
+        <input type="text" id="color" name="color" placeholder="e.g., Black, Blue">
+    </div><br>
+
+    <div>
+        <label>Condition:</label><br>
+        <label><input type="radio" name="condition" value="New" checked> New</label>
+        <label><input type="radio" name="condition" value="Refurbished"> Refurbished</label>
+    </div><br>
+
+    <div>
+        <label for="sellerName">Seller Name:</label><br>
+        <input type="text" id="sellerName" name="sellerName">
+    </div><br>
+
+    <div>
+        <label for="deliveryPincode">Delivery Pincode:</label><br>
+        <input type="text" id="deliveryPincode" name="deliveryPincode" pattern="[0-9]{6}" placeholder="e.g., 560010">
+    </div><br>
+
+    <div>
+        <label for="sortBy">Sort By:</label><br>
+        <select id="sortBy" name="sortBy">
+            <option value="relevance">Relevance</option>
+            <option value="priceAsc">Price: Low to High</option>
+            <option value="priceDesc">Price: High to Low</option>
+            <option value="newest">Newest Arrivals</option>
+        </select>
+    </div><br>
+
+    <div>
+        <label><input type="checkbox" name="freeDelivery" value="true"> Free Delivery Only</label>
+    </div><br>
+
+    <div>
+        <label><input type="checkbox" name="inStock" value="true"> In Stock Only</label>
+    </div><br>
+
+    <button type="submit">Search</button>
+</form>
+</body>
+</html>
