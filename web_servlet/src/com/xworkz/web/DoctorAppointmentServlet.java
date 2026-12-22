@@ -5,7 +5,13 @@ import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.Part;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 @WebServlet(urlPatterns = "/doctor",loadOnStartup = 9)
 public class DoctorAppointmentServlet extends GenericServlet {
@@ -18,6 +24,22 @@ public class DoctorAppointmentServlet extends GenericServlet {
     @Override
     public void service(ServletRequest servletRequest, ServletResponse servletResponse) throws ServletException, IOException {
 
+        HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
+        Part filePart = httpServletRequest.getPart("medicalReport");
+
+        Path fileName = Paths.get(filePart.getSubmittedFileName()).getFileName();
+        String contentType = filePart.getContentType();
+
+        if (filePart == null && filePart.getSize() <= 0) {
+            servletResponse.getWriter().println("invalid file");
+            return;
+        } else {
+            boolean validateFile = "jpeg/txt/pdf/docx".equalsIgnoreCase(contentType) || (fileName.endsWith(".jpeg") || (fileName.endsWith(".txt") || (fileName.endsWith(".pdf") || (fileName.endsWith(".docx")))));
+            if (validateFile) {
+
+                try (InputStream inputStream = filePart.getInputStream()) {
+                    Files.copy(inputStream, Paths.get("D:\\Downloads" + fileName));
+                }
         String patientName = servletRequest.getParameter("patientName");
         String age = servletRequest.getParameter("age");
         String gender = servletRequest.getParameter("gender");
@@ -45,5 +67,9 @@ public class DoctorAppointmentServlet extends GenericServlet {
         servletResponse.setContentType("text/html");
         servletResponse.getWriter().println("<h3>Appointment booked successfully for " + patientName + "!</h3>");
 
-    }
+    }else {
+                servletResponse.getWriter().println("invalid file type..");
+            }
+            }
+        }
 }
