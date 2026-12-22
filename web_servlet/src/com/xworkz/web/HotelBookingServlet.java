@@ -34,13 +34,13 @@ public class HotelBookingServlet extends GenericServlet {
         String specialRequests = servletRequest.getParameter("specialRequests");
 
 
+
         System.out.println("guestName : " + guestName + ", mobile : " + mobile + ", email : " + email
                 + ", city : " + city + ", idProofNumber : " + idProofNumber + ", checkIn : " + checkIn
                 + ", checkOut : " + checkOut + ", roomType : " + roomType + ", bedType : " + bedType
                 + ", numRooms : " + numRooms + ", guests : " + guests + ", acPreference : " + acPreference
                 + ", breakfast : " + breakfast + ", arrivalTime : " + arrivalTime
                 + ", specialRequests : " + specialRequests);
-
 
         servletResponse.setContentType("text/html");
         servletResponse.getWriter().println("<h3>Room reserved successfully for " + guestName + "!</h3>");
