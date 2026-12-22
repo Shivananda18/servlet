@@ -2,52 +2,51 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Feedback</title>
 </head>
 <body>
 <h2>Customer Feedback</h2>
-<form action="/feedback">
-
+<!-- Added enctype="multipart/form-data" -->
+<form action="/feedback" method="post" enctype="multipart/form-data">
     <div>
-        <label>Full Name:</label><br>
-        <input type="text" name="fullName" required>
+        <label for="fullName">Full Name:</label><br>
+        <input type="text" id="fullName" name="fullName" required>
     </div><br>
 
     <div>
-        <label>Email:</label><br>
-        <input type="email" name="email" required>
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required>
     </div><br>
 
     <div>
-        <label>Phone Number:</label><br>
-        <input type="tel" name="phoneNumber">
+        <label for="phoneNumber">Phone Number:</label><br>
+        <input type="tel" id="phoneNumber" name="phoneNumber">
     </div><br>
 
     <div>
-        <label>City:</label><br>
-        <input type="text" name="city">
+        <label for="city">City:</label><br>
+        <input type="text" id="city" name="city">
     </div><br>
 
     <div>
-        <label>Age:</label><br>
-        <input type="number" name="age">
+        <label for="age">Age:</label><br>
+        <input type="number" id="age" name="age">
     </div><br>
 
     <div>
-        <label>Visit Date:</label><br>
-        <input type="date" name="visitDate">
+        <label for="visitDate">Visit Date:</label><br>
+        <input type="date" id="visitDate" name="visitDate">
     </div><br>
 
-
     <div>
-        <label>Order ID:</label><br>
-        <input type="text" name="orderId">
+        <label for="orderId">Order ID:</label><br>
+        <input type="text" id="orderId" name="orderId">
     </div><br>
 
-
     <div>
-        <label>Product Name:</label><br>
-        <input type="text" name="productName">
+        <label for="productName">Product Name:</label><br>
+        <input type="text" id="productName" name="productName">
     </div><br>
 
     <div>
@@ -78,22 +77,25 @@
         <label><input type="radio" name="buyAgain" value="No"> No</label>
     </div><br>
 
-    <!-- 13 -->
     <div>
-        <label>Favorite Feature:</label><br>
-        <input type="text" name="favoriteFeature">
+        <label for="favoriteFeature">Favorite Feature:</label><br>
+        <input type="text" id="favoriteFeature" name="favoriteFeature">
     </div><br>
 
-    <!-- 14 -->
     <div>
-        <label> Any Suggestions:</label><br>
-        <input type="text" name="suggestions">
+        <label for="suggestions">Any Suggestions:</label><br>
+        <input type="text" id="suggestions" name="suggestions">
     </div><br>
 
-    <!-- 15 -->
     <div>
-        <label>Additional Comments:</label><br>
-        <textarea name="comments" rows="3" cols="30"></textarea>
+        <label for="comments">Additional Comments:</label><br>
+        <textarea id="comments" name="comments" rows="3" cols="30"></textarea>
+    </div><br>
+
+    <!-- Added file upload input -->
+    <div>
+        <label for="attachment">Attach Screenshot / Receipt (Optional):</label><br>
+        <input type="file" id="attachment" name="attachment" accept=".jpeg,.jpg,.txt,.pdf,.docx">
     </div><br>
 
     <button type="submit">Submit Feedback</button>
