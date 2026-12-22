@@ -6,7 +6,8 @@
 </head>
 <body>
 <h2>Book Doctor Appointment</h2>
-<form action="/book-appointment">
+<!-- Added method="POST" and enctype="multipart/form-data" -->
+<form action="/book-appointment" method="POST" enctype="multipart/form-data">
 
     <!-- 1 -->
     <div>
@@ -36,7 +37,7 @@
 
     <!-- 5 -->
     <div>
-        <label for="email"> Email Address:</label><br>
+        <label for="email">Email Address:</label><br>
         <input type="email" id="email" name="email">
     </div><br>
 
@@ -105,6 +106,12 @@
     <div>
         <label for="symptoms">Symptoms / Reason for Visit:</label><br>
         <textarea id="symptoms" name="symptoms" rows="3" cols="30"></textarea>
+    </div><br>
+
+    <!-- 16: Added File Upload Option -->
+    <div>
+        <label for="medicalReport">Upload Previous Reports / Prescription (JPEG, TXT, PDF, DOCX):</label><br>
+        <input type="file" id="medicalReport" name="medicalReport" accept=".jpeg,.jpg,.txt,.pdf,.docx">
     </div><br>
 
     <button type="submit">Confirm Appointment</button>
