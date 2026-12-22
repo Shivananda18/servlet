@@ -6,11 +6,12 @@
 </head>
 <body>
 <h2>Gym Membership Registration</h2>
-<form action="/join-gym">
+<!-- Added method="POST" and enctype="multipart/form-data" -->
+<form action="/join-gym" method="POST" enctype="multipart/form-data">
 
     <!-- 1 -->
     <div>
-        <label for="memberName"> Member Full Name:</label><br>
+        <label for="memberName">Member Full Name:</label><br>
         <input type="text" id="memberName" name="memberName" required>
     </div><br>
 
@@ -22,7 +23,7 @@
 
     <!-- 3 -->
     <div>
-        <label> Gender:</label><br>
+        <label>Gender:</label><br>
         <label><input type="radio" name="gender" value="Male" required> Male</label>
         <label><input type="radio" name="gender" value="Female"> Female</label>
         <label><input type="radio" name="gender" value="Other"> Other</label>
@@ -30,7 +31,7 @@
 
     <!-- 4 -->
     <div>
-        <label for="mobile"> Mobile Number:</label><br>
+        <label for="mobile">Mobile Number:</label><br>
         <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
     </div><br>
 
@@ -42,7 +43,7 @@
 
     <!-- 6 -->
     <div>
-        <label for="city"> City:</label><br>
+        <label for="city">City:</label><br>
         <input type="text" id="city" name="city">
     </div><br>
 
@@ -85,7 +86,7 @@
 
     <!-- 12 -->
     <div>
-        <label for="startDate"> Start Date:</label><br>
+        <label for="startDate">Start Date:</label><br>
         <input type="date" id="startDate" name="startDate" required>
     </div><br>
 
@@ -103,7 +104,13 @@
 
     <!-- 15 -->
     <div>
-        <label><input type="checkbox" name="personalTrainer" value="yes">Add Personal Trainer</label>
+        <label><input type="checkbox" name="personalTrainer" value="yes"> Add Personal Trainer</label>
+    </div><br>
+
+    <!-- 16: Added File Upload Option -->
+    <div>
+        <label for="idProof">Upload ID Proof / Medical Certificate (JPEG, TXT, PDF, DOCX):</label><br>
+        <input type="file" id="idProof" name="idProof" accept=".jpeg,.jpg,.txt,.pdf,.docx" required>
     </div><br>
 
     <button type="submit">Join Gym</button>
