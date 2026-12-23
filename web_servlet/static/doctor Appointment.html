@@ -1,120 +1,407 @@
+
 <!DOCTYPE html>
-<html lang="en">
-<head>
+\<html lang="en">
+\<head>
     <meta charset="UTF-8">
-    <title>Doctor Appointment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Appointment Booking</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f7fa, #e8eaf6);
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        .appointment-card {
+            background: white;
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #087f8c, #164e8c);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .header-section i {
+            font-size: 45px;
+        }
+
+        .header-section h2 {
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .form-section {
+            padding: 30px;
+        }
+
+        .section-title {
+            color: #087f8c;
+            font-weight: 700;
+            font-size: 19px;
+            border-bottom: 2px solid #e4f2f3;
+            padding-bottom: 10px;
+            margin-bottom: 22px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #344054;
+        }
+
+        .form-control, .form-select {
+            border-radius: 9px;
+            padding: 11px;
+            border: 1px solid #d0d5dd;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #087f8c;
+            box-shadow: 0 0 0 0.2rem rgba(8, 127, 140, 0.12);
+        }
+
+        .form-check {
+            margin-right: 18px;
+        }
+
+        .form-check-input:checked {
+            background-color: #087f8c;
+            border-color: #087f8c;
+        }
+
+        .upload-box {
+            background: #f0fafa;
+            border: 2px dashed #087f8c;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #087f8c, #164e8c);
+            color: white;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #064f70;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer-text {
+            color: #667085;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 576px) {
+            .form-section {
+                padding: 20px 15px;
+            }
+
+            .main-container {
+                margin: 15px auto;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<h2>Book Doctor Appointment</h2>
-<!-- Added method="POST" and enctype="multipart/form-data" -->
-<form action="/book-appointment" method="POST" enctype="multipart/form-data">
 
-    <!-- 1 -->
-    <div>
-        <label for="patientName">Patient Name:</label><br>
-        <input type="text" id="patientName" name="patientName" required>
-    </div><br>
+<div class="container main-container">
 
-    <!-- 2 -->
-    <div>
-        <label for="age">Age:</label><br>
-        <input type="number" id="age" name="age" required>
-    </div><br>
+    <div class="card appointment-card">
 
-    <!-- 3 -->
-    <div>
-        <label>Gender:</label><br>
-        <label><input type="radio" name="gender" value="Male" required> Male</label>
-        <label><input type="radio" name="gender" value="Female"> Female</label>
-        <label><input type="radio" name="gender" value="Other"> Other</label>
-    </div><br>
+        <!-- Header -->
+        <div class="header-section">
+            <i class="bi bi-hospital"></i>
+            <h2>Doctor Appointment</h2>
+            <p class="mb-0">Your Health, Our Priority</p>
+            <small>Book your appointment with our expert doctors</small>
+        </div>
 
-    <!-- 4 -->
-    <div>
-        <label for="phoneNumber">Phone Number:</label><br>
-        <input type="tel" id="phoneNumber" name="phoneNumber" required>
-    </div><br>
+        <div class="form-section">
+            <form action="book-appointment"  method="POST" enctype="multipart/form-data">
 
-    <!-- 5 -->
-    <div>
-        <label for="email">Email Address:</label><br>
-        <input type="email" id="email" name="email">
-    </div><br>
+                <!-- PATIENT DETAILS -->
+                <h5 class="section-title">
+                    <i class="bi bi-person-circle me-2"></i>
+                    Patient Information
+                </h5>
 
-    <!-- 6 -->
-    <div>
-        <label for="city">City:</label><br>
-        <input type="text" id="city" name="city">
-    </div><br>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="patientName">
+                            Patient Name *
+                        </label>
+                        <input type="text" class="form-control"
+                               id="patientName" name="patientName"
+                               placeholder="Enter full name" required>
+                    </div>
 
-    <!-- 7 -->
-    <div>
-        <label for="bloodGroup">Blood Group:</label><br>
-        <input type="text" id="bloodGroup" name="bloodGroup">
-    </div><br>
+                    <div class="col-md-6">
+                        <label class="form-label" for="age">Age *</label>
+                        <input type="number" class="form-control"
+                               id="age" name="age"
+                               placeholder="Enter age" min="1" max="120" required>
+                    </div>
 
-    <!-- 8 -->
-    <div>
-        <label for="department">Department:</label><br>
-        <select id="department" name="department" required>
-            <option value="General">General Medicine</option>
-            <option value="Dental">Dental</option>
-            <option value="Dermatology">Dermatology</option>
-            <option value="Orthopedics">Orthopedics</option>
-        </select>
-    </div><br>
+                    <div class="col-md-6">
+                        <label class="form-label d-block">Gender *</label>
 
-    <!-- 9 -->
-    <div>
-        <label for="doctorName">Preferred Doctor Name:</label><br>
-        <input type="text" id="doctorName" name="doctorName">
-    </div><br>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio"
+                                   name="gender" value="Male" required>
+                            <label class="form-check-label">Male</label>
+                        </div>
 
-    <!-- 10 -->
-    <div>
-        <label for="appointmentSlot">Preferred Date & Time:</label><br>
-        <input type="datetime-local" id="appointmentSlot" name="appointmentSlot" required>
-    </div><br>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio"
+                                   name="gender" value="Female">
+                            <label class="form-check-label">Female</label>
+                        </div>
 
-    <!-- 11 -->
-    <div>
-        <label>Visit Type:</label><br>
-        <label><input type="radio" name="visitType" value="First Visit" required> First Visit</label>
-        <label><input type="radio" name="visitType" value="Follow Up"> Follow-Up</label>
-    </div><br>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio"
+                                   name="gender" value="Other">
+                            <label class="form-check-label">Other</label>
+                        </div>
+                    </div>
 
-    <!-- 12 -->
-    <div>
-        <label>Consultation Mode:</label><br>
-        <label><input type="radio" name="consultationMode" value="In-Person" required> In-Person</label>
-        <label><input type="radio" name="consultationMode" value="Online"> Online Video</label>
-    </div><br>
+                    <div class="col-md-6">
+                        <label class="form-label" for="phoneNumber">
+                            Phone Number *
+                        </label>
+                        <input type="tel" class="form-control"
+                               id="phoneNumber" name="phoneNumber"
+                               placeholder="Enter phone number" required>
+                    </div>
 
-    <!-- 13 -->
-    <div>
-        <label for="allergies">Known Allergies (if any):</label><br>
-        <input type="text" id="allergies" name="allergies">
-    </div><br>
+                    <div class="col-md-6">
+                        <label class="form-label" for="email">
+                            Email Address
+                        </label>
+                        <input type="email" class="form-control"
+                               id="email" name="email"
+                               placeholder="example@gmail.com">
+                    </div>
 
-    <!-- 14 -->
-    <div>
-        <label for="insuranceId">Insurance / Health Card ID:</label><br>
-        <input type="text" id="insuranceId" name="insuranceId">
-    </div><br>
+                    <div class="col-md-6">
+                        <label class="form-label" for="city">City</label>
+                        <input type="text" class="form-control"
+                               id="city" name="city"
+                               placeholder="Enter your city">
+                    </div>
 
-    <!-- 15 -->
-    <div>
-        <label for="symptoms">Symptoms / Reason for Visit:</label><br>
-        <textarea id="symptoms" name="symptoms" rows="3" cols="30"></textarea>
-    </div><br>
+                    <div class="col-md-6">
+                        <label class="form-label" for="bloodGroup">
+                            Blood Group
+                        </label>
+                        <select class="form-select" id="bloodGroup"
+                                name="bloodGroup">
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
 
-    <!-- 16: Added File Upload Option -->
-    <div>
-        <label for="medicalReport">Upload Previous Reports / Prescription (JPEG, TXT, PDF, DOCX):</label><br>
-        <input type="file" id="medicalReport" name="medicalReport" accept=".jpeg,.jpg,.txt,.pdf,.docx">
-    </div><br>
+                </div>
 
-    <button type="submit">Confirm Appointment</button>
-</form>
+                <!-- APPOINTMENT DETAILS -->
+                <h5 class="section-title mt-5">
+                    <i class="bi bi-calendar-check me-2"></i>
+                    Appointment Details
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="department">
+                            Department *
+                        </label>
+                        <select class="form-select" id="department"
+                                name="department" required>
+                            <option value="">Choose Department</option>
+                            <option value="General">General Medicine</option>
+                            <option value="Dental">Dental</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="doctorName">
+                            Preferred Doctor Name
+                        </label>
+                        <input type="text" class="form-control"
+                               id="doctorName" name="doctorName"
+                               placeholder="Enter doctor name">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="appointmentSlot">
+                            Preferred Date & Time *
+                        </label>
+                        <input type="datetime-local" class="form-control"
+                               id="appointmentSlot" name="appointmentSlot"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label d-block">Visit Type *</label>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio"
+                                   name="visitType" value="First Visit" required>
+                            <label class="form-check-label">First Visit</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio"
+                                   name="visitType" value="Follow Up">
+                            <label class="form-check-label">Follow-Up</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label d-block">
+                            Consultation Mode *
+                        </label>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio"
+                                   name="consultationMode"
+                                   value="In-Person" required>
+                            <label class="form-check-label">
+                                <i class="bi bi-hospital me-1"></i> In-Person
+                            </label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio"
+                                   name="consultationMode" value="Online">
+                            <label class="form-check-label">
+                                <i class="bi bi-camera-video me-1"></i> Online Video
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- MEDICAL INFORMATION -->
+                <h5 class="section-title mt-5">
+                    <i class="bi bi-heart-pulse me-2"></i>
+                    Medical Information
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="allergies">
+                            Known Allergies
+                        </label>
+                        <input type="text" class="form-control"
+                               id="allergies" name="allergies"
+                               placeholder="Mention allergies if any">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="insuranceId">
+                            Insurance / Health Card ID
+                        </label>
+                        <input type="text" class="form-control"
+                               id="insuranceId" name="insuranceId"
+                               placeholder="Enter insurance ID">
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label" for="symptoms">
+                            Symptoms / Reason for Visit
+                        </label>
+                        <textarea class="form-control"
+                                  id="symptoms" name="symptoms"
+                                  rows="4"
+                                  placeholder="Describe your symptoms..."></textarea>
+                    </div>
+
+                    <!-- FILE UPLOAD -->
+                    <div class="col-md-12">
+                        <label class="form-label" for="medicalReport">
+                            Upload Previous Medical Reports
+                        </label>
+
+                        <div class="upload-box text-center">
+                            <i class="bi bi-cloud-arrow-up fs-1 text-info"></i>
+
+                            <p class="fw-semibold mb-2">
+                                Upload Medical Reports / Prescription
+                            </p>
+
+                            <input type="file"
+                                   class="form-control"
+                                   id="medicalReport"
+                                   name="medicalReport"
+                                   accept=".jpeg,.jpg,.txt,.pdf,.docx">
+
+                            <small class="text-muted">
+                                Accepted formats: JPEG, TXT, PDF, DOCX
+                            </small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SUBMIT -->
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn submit-btn">
+                        <i class="bi bi-calendar2-check me-2"></i>
+                        Confirm Appointment
+                    </button>
+                </div>
+
+                <p class="footer-text">
+                    <i class="bi bi-shield-check text-success"></i>
+                    Your personal and medical information should be handled securely.
+                </p>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+```
