@@ -4,6 +4,7 @@ import javax.servlet.GenericServlet;
 import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
+import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.Part;
@@ -13,7 +14,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-@WebServlet(urlPatterns = "/doctor",loadOnStartup = 9)
+@WebServlet(urlPatterns = "/book-appointment",loadOnStartup = 9)
+@MultipartConfig(
+        fileSizeThreshold = 1024 * 1024,
+        maxFileSize = 5L * 1024 * 1024,
+        maxRequestSize = 25L * 1024 * 102)
 public class DoctorAppointmentServlet extends GenericServlet {
 
     public DoctorAppointmentServlet(){
@@ -34,11 +39,11 @@ public class DoctorAppointmentServlet extends GenericServlet {
             servletResponse.getWriter().println("invalid file");
             return;
         } else {
-            boolean validateFile = "jpeg/txt/pdf/docx".equalsIgnoreCase(contentType) || (fileName.endsWith(".jpeg") || (fileName.endsWith(".txt") || (fileName.endsWith(".pdf") || (fileName.endsWith(".docx")))));
+            boolean validateFile = "jpeg/txt/pdf/docx/jpg".equalsIgnoreCase(contentType) || (fileName.endsWith(".jpeg") || (fileName.endsWith(".txt") || (fileName.endsWith(".pdf") || (fileName.endsWith(".docx") || (fileName.endsWith(".jpg"))))));
             if (validateFile) {
 
                 try (InputStream inputStream = filePart.getInputStream()) {
-                    Files.copy(inputStream, Paths.get("D:\\Downloads" + fileName));
+                    Files.copy(inputStream, Paths.get("D:\\Downloads\\"+fileName));
                 }
         String patientName = servletRequest.getParameter("patientName");
         String age = servletRequest.getParameter("age");
