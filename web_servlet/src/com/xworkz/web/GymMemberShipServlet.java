@@ -4,75 +4,107 @@ import javax.servlet.GenericServlet;
 import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
+import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.Part;
+
+import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 
-
-@WebServlet(urlPatterns = "/gym",loadOnStartup = 10)
+@WebServlet(urlPatterns = "/gym", loadOnStartup = 10)
+@MultipartConfig
 public class GymMemberShipServlet extends GenericServlet {
 
-
-    public GymMemberShipServlet(){
-        System.out.println("GymMemberShip created...");
+    public GymMemberShipServlet() {
+        System.out.println("GymMemberShipServlet created...");
     }
 
     @Override
     public void service(ServletRequest servletRequest, ServletResponse servletResponse) throws ServletException, IOException {
 
-        HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
+        System.out.println("Service inside GymMemberShipServlet");
+
+        System.out.println("Member Name: " + servletRequest.getParameter("memberName"));
+        System.out.println("Age: " + servletRequest.getParameter("age"));
+        System.out.println("Gender: " + servletRequest.getParameter("gender"));
+        System.out.println("Mobile: " + servletRequest.getParameter("mobile"));
+        System.out.println("Email: " + servletRequest.getParameter("email"));
+        System.out.println("City: " + servletRequest.getParameter("city"));
+        System.out.println("Height: " + servletRequest.getParameter("height"));
+        System.out.println("Weight: " + servletRequest.getParameter("weight"));
+        System.out.println("Fitness Goal: " + servletRequest.getParameter("fitnessGoal"));
+        System.out.println("Plan: " + servletRequest.getParameter("plan"));
+        System.out.println("Batch: " + servletRequest.getParameter("batch"));
+        System.out.println("Start Date: " + servletRequest.getParameter("startDate"));
+        System.out.println("Emergency Contact: " + servletRequest.getParameter("emergencyContact"));
+        System.out.println("Medical Conditions: " + servletRequest.getParameter("medicalConditions"));
+        System.out.println("Personal Trainer: " + servletRequest.getParameter("personalTrainer"));
+
+
+        HttpServletRequest httpServletRequest =(HttpServletRequest) servletRequest;
+
         Part filePart = httpServletRequest.getPart("idProof");
 
-        Path fileName = Paths.get(filePart.getSubmittedFileName()).getFileName();
-        String contentType = filePart.getContentType();
+        if (filePart != null && filePart.getSize() > 0) {
 
-        if (filePart == null && filePart.getSize() <= 0) {
-            servletResponse.getWriter().println("invalid file");
-            return;
-        } else {
-            boolean validateFile = "jpeg/txt/pdf/docx".equalsIgnoreCase(contentType) || (fileName.endsWith(".jpeg") || (fileName.endsWith(".txt") || (fileName.endsWith(".pdf") || (fileName.endsWith(".docx")))));
-            if (validateFile) {
+            String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
 
-                try (InputStream inputStream = filePart.getInputStream()) {
-                    Files.copy(inputStream, Paths.get("D:\\Downloads" + fileName));
+            String lower = fileName.toLowerCase();
 
-                }
-                    String memberName = servletRequest.getParameter("memberName");
-                    String age = servletRequest.getParameter("age");
-                    String gender = servletRequest.getParameter("gender");
-                    String mobile = servletRequest.getParameter("mobile");
-                    String email = servletRequest.getParameter("email");
-                    String city = servletRequest.getParameter("city");
-                    String height = servletRequest.getParameter("height");
-                    String weight = servletRequest.getParameter("weight");
-                    String fitnessGoal = servletRequest.getParameter("fitnessGoal");
-                    String plan = servletRequest.getParameter("plan");
-                    String batch = servletRequest.getParameter("batch");
-                    String startDate = servletRequest.getParameter("startDate");
-                    String emergencyContact = servletRequest.getParameter("emergencyContact");
-                    String medicalConditions = servletRequest.getParameter("medicalConditions");
-                    String personalTrainer = servletRequest.getParameter("personalTrainer");
+            if (!(lower.endsWith(".jpeg") || lower.endsWith(".jpg") || lower.endsWith(".txt")|| lower.endsWith(".pdf")|| lower.endsWith(".docx"))) {
 
-                    System.out.println("memberName : " + memberName + ", age : " + age + ", gender : " + gender
-                            + ", mobile : " + mobile + ", email : " + email + ", city : " + city
-                            + ", height : " + height + ", weight : " + weight + ", fitnessGoal : " + fitnessGoal
-                            + ", plan : " + plan + ", batch : " + batch + ", startDate : " + startDate
-                            + ", emergencyContact : " + emergencyContact + ", medicalConditions : " + medicalConditions
-                            + ", personalTrainer : " + personalTrainer);
-
-
-                servletResponse.setContentType("text/html");
-                servletResponse.getWriter().println("<h3>Registration successful for " + memberName + "!</h3>");
-
-            }else {
-                servletResponse.getWriter().println("invalid file type");
+                servletResponse.getWriter().println( "Invalid file! Only JPEG, JPG, TXT, PDF and DOCX allowed.");
+                return;
             }
-        }
-        }
-    }
 
+            // Create upload directory
+            File upldir = new File("E:\\demo\\GymUploads");
+
+            if (!upldir.exists()) {
+                upldir.mkdirs();
+            }
+
+            // Save uploaded file
+            filePart.write( upldir.getAbsolutePath() + File.separator + fileName);
+
+            System.out.println("Uploaded File: " + fileName);
+
+        } else {
+            servletResponse.getWriter().println("Please upload your ID proof.");
+            return;
+        }
+
+        // Successful Response
+        servletResponse.setContentType("text/html");
+        servletResponse.setCharacterEncoding("UTF-8");
+
+        servletResponse.getWriter().println( "<html>" +
+                        "<head>" +
+                        "<title>Gym Registration</title>" +
+                        "<link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet'>" +
+                        "</head>" +
+                        "<body class='bg-light'>" +
+
+                        "<div class='container mt-5'>" +
+                        "<div class='card shadow mx-auto' style='max-width:550px'>" +
+                        "<div class='card-body text-center p-5'>" +
+
+                        "<h2 class='text-success'>Registration Successful!</h2>" +
+                        "<p class='mt-3'>Welcome, "
+                        + servletRequest.getParameter("memberName") + "!</p>" +
+
+                        "<p>Your gym membership details have been submitted successfully.</p>" +
+
+                        "<a href='index.html' class='btn btn-primary mt-3'>Back to Home</a>" +
+
+                        "</div>" +
+                        "</div>" +
+                        "</div>" +
+
+                        "</body>" +
+                        "</html>"  );
+
+    }
+}
