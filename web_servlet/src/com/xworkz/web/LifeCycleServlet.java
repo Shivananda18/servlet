@@ -12,8 +12,8 @@ import java.sql.SQLException;
 initParams = {@WebInitParam(name = "location",value = "D://download")})
 public class LifeCycleServlet implements Servlet {
     Connection connection=null;
-
-    public LifeCycleServlet(){
+String location;
+    public LifeCycleServlet(String location){
         System.out.println("LifeCycleServlet created...");
     }
     String url="jdbc:com.mysql://localhost:3306:LifeCycle";
