@@ -42,12 +42,10 @@ public class CustomerFeedbackServlet extends GenericServlet {
     }
 
     @Override
-    public void service(ServletRequest servletRequest,
-                        ServletResponse servletResponse)
+    public void service(ServletRequest servletRequest,ServletResponse servletResponse)
             throws ServletException, IOException {
 
-        HttpServletRequest request =
-                (HttpServletRequest) servletRequest;
+        HttpServletRequest request = (HttpServletRequest) servletRequest;
 
         servletResponse.setContentType("text/html");
         servletResponse.setCharacterEncoding("UTF-8");
@@ -63,7 +61,6 @@ public class CustomerFeedbackServlet extends GenericServlet {
         int age=Integer.parseInt(age1);
 
         String visitDate= request.getParameter("visitDate");
-
 
         String orderId1= request.getParameter("orderId");
         int orderId=Integer.parseInt(orderId1);
