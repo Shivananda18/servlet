@@ -1,112 +1,379 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>Hotel Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hotel Room Reservation</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 40px 12px;
+        }
+
+        .booking-card {
+            max-width: 950px;
+            margin: auto;
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+        }
+
+        .booking-header {
+            background: linear-gradient(120deg, #0f766e, #14b8a6);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .booking-header i {
+            font-size: 45px;
+        }
+
+        .booking-header h2 {
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .booking-body {
+            padding: 35px;
+        }
+
+        .section-title {
+            color: #0f766e;
+            font-weight: 700;
+            font-size: 18px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+            margin: 25px 0 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.15);
+        }
+
+        .form-check-input:checked {
+            background-color: #0f766e;
+            border-color: #0f766e;
+        }
+
+        .required {
+            color: red;
+        }
+
+        .upload-box {
+            border: 2px dashed #0f766e;
+            border-radius: 12px;
+            padding: 22px;
+            background: #f0fdfa;
+            text-align: center;
+        }
+
+        .upload-box i {
+            font-size: 35px;
+            color: #0f766e;
+        }
+
+        .btn-reserve {
+            background: #0f766e;
+            color: white;
+            padding: 12px 35px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .btn-reserve:hover {
+            background: #115e59;
+            color: white;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 576px) {
+            .booking-body {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<h2>Hotel Room Reservation</h2>
-<form action="/book-hotel">
 
-    <!-- 1 -->
-    <div>
-        <label for="guestName"> Guest Name:</label><br>
-        <input type="text" id="guestName" name="guestName" required>
-    </div><br>
+<div class="booking-card">
 
-    <!-- 2 -->
-    <div>
-        <label for="mobile"> Mobile Number:</label><br>
-        <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
-    </div><br>
+    <!-- Header -->
+    <div class="booking-header">
+        <i class="bi bi-building"></i>
+        <h2>Hotel Room Reservation</h2>
+        <p class="mb-0">Book your perfect stay with comfort and convenience</p>
+    </div>
 
-    <!-- 3 -->
-    <div>
-        <label for="email">Email Address:</label><br>
-        <input type="email" id="email" name="email" required>
-    </div><br>
+    <!-- Form -->
+    <div class="booking-body">
 
-    <!-- 4 -->
-    <div>
-        <label for="city">City:</label><br>
-        <input type="text" id="city" name="city">
-    </div><br>
+        <form action="hotelBooking" method="post" enctype="multipart/form-data">
 
-    <!-- 5 -->
-    <div>
-        <label for="idProofNumber">ID Proof Number (Aadhaar / Passport):</label><br>
-        <input type="text" id="idProofNumber" name="idProofNumber" required>
-    </div><br>
+            <!-- Guest Information -->
+            <h5 class="section-title">
+                <i class="bi bi-person-circle"></i>
+                Guest Information
+            </h5>
 
-    <!-- 6 -->
-    <div>
-        <label for="checkIn">Check-In Date:</label><br>
-        <input type="date" id="checkIn" name="checkIn" required>
-    </div><br>
+            <div class="row g-3">
 
-    <!-- 7 -->
-    <div>
-        <label for="checkOut">Check-Out Date:</label><br>
-        <input type="date" id="checkOut" name="checkOut" required>
-    </div><br>
+                <div class="col-md-6">
+                    <label for="guestName" class="form-label">
+                        Guest Name <span class="required">*</span>
+                    </label>
+                    <input type="text" id="guestName" name="guestName"
+                           class="form-control" placeholder="Enter full name" required>
+                </div>
 
-    <!-- 8 -->
-    <div>
-        <label for="roomType">Room Type:</label><br>
-        <select id="roomType" name="roomType">
-            <option value="Standard">Standard Room</option>
-            <option value="Deluxe">Deluxe Room</option>
-            <option value="Suite">Executive Suite</option>
-        </select>
-    </div><br>
+                <div class="col-md-6">
+                    <label for="mobile" class="form-label">
+                        Mobile Number <span class="required">*</span>
+                    </label>
+                    <input type="tel" id="mobile" name="mobile"
+                           class="form-control"
+                           pattern="[0-9]{10}"
+                           maxlength="10"
+                           placeholder="10-digit mobile number" required>
+                </div>
 
-    <!-- 9 -->
-    <div>
-        <label> Bed Preference:</label><br>
-        <label><input type="radio" name="bedType" value="Single" required> Single Bed</label>
-        <label><input type="radio" name="bedType" value="Double"> Double Bed</label>
-        <label><input type="radio" name="bedType" value="King"> King Size</label>
-    </div><br>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">
+                        Email Address <span class="required">*</span>
+                    </label>
+                    <input type="email" id="email" name="email"
+                           class="form-control"
+                           placeholder="example@gmail.com" required>
+                </div>
 
-    <!-- 10 -->
-    <div>
-        <label for="numRooms"> Number of Rooms:</label><br>
-        <input type="number" id="numRooms" name="numRooms" min="1" max="5" value="1" required>
-    </div><br>
+                <div class="col-md-6">
+                    <label for="city" class="form-label">City</label>
+                    <input type="text" id="city" name="city"
+                           class="form-control" placeholder="Enter your city">
+                </div>
 
-    <!-- 11 -->
-    <div>
-        <label for="guests"> Total Guests:</label><br>
-        <input type="number" id="guests" name="guests" min="1" max="6" value="2" required>
-    </div><br>
+                <div class="col-md-6">
+                    <label for="idProofNumber" class="form-label">
+                        ID Proof Number <span class="required">*</span>
+                    </label>
+                    <input type="text" id="idProofNumber" name="idProofNumber"
+                           class="form-control"
+                           placeholder="Aadhaar / Passport number" required>
+                </div>
 
-    <!-- 12 -->
-    <div>
-        <label> Room Preference:</label><br>
-        <label><input type="radio" name="acPreference" value="AC" required> AC</label>
-        <label><input type="radio" name="acPreference" value="Non-AC"> Non-AC</label>
-    </div><br>
+                <!-- Single File Upload -->
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Upload ID Proof <span class="required">*</span>
+                    </label>
 
-    <!-- 13 -->
-    <div>
-        <label> Include Breakfast:</label><br>
-        <label><input type="radio" name="breakfast" value="Yes" required> Yes</label>
-        <label><input type="radio" name="breakfast" value="No"> No</label>
-    </div><br>
+                    <div class="upload-box">
+                        <i class="bi bi-cloud-arrow-up"></i>
 
-    <!-- 14 -->
-    <div>
-        <label for="arrivalTime">Expected Arrival Time:</label><br>
-        <input type="time" id="arrivalTime" name="arrivalTime">
-    </div><br>
+                        <p class="fw-semibold mb-2">Upload ID Proof Document</p>
 
-    <!-- 15 -->
-    <div>
-        <label for="specialRequests"> Special Requests:</label><br>
-        <textarea id="specialRequests" name="specialRequests" rows="3" cols="30"></textarea>
-    </div><br>
+                        <input type="file"
+                               class="form-control"
+                               id="idProofFile"
+                               name="idProofFile"
+                               accept=".pdf,.jpg,.jpeg,.png"
+                               required>
 
-    <button type="submit">Reserve Room</button>
-</form>
+                        <small class="text-muted">
+                            PDF, JPG, PNG | Maximum size: 5 MB
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Booking Details -->
+            <h5 class="section-title">
+                <i class="bi bi-calendar-check"></i>
+                Booking Details
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label for="checkIn" class="form-label">
+                        Check-In Date <span class="required">*</span>
+                    </label>
+                    <input type="date" id="checkIn" name="checkIn"
+                           class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="checkOut" class="form-label">
+                        Check-Out Date <span class="required">*</span>
+                    </label>
+                    <input type="date" id="checkOut" name="checkOut"
+                           class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="roomType" class="form-label">Room Type</label>
+                    <select id="roomType" name="roomType" class="form-select">
+                        <option value="Standard">Standard Room</option>
+                        <option value="Deluxe">Deluxe Room</option>
+                        <option value="Suite">Executive Suite</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Bed Preference <span class="required">*</span>
+                    </label>
+
+                    <div class="mt-2">
+                        <div class="form-check form-check-inline">
+                            <input type="radio" class="form-check-input"
+                                   name="bedType" value="Single" required>
+                            <label class="form-check-label">Single Bed</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input type="radio" class="form-check-input"
+                                   name="bedType" value="Double">
+                            <label class="form-check-label">Double Bed</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input type="radio" class="form-check-input"
+                                   name="bedType" value="King">
+                            <label class="form-check-label">King Size</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="numRooms" class="form-label">Number of Rooms</label>
+                    <input type="number" id="numRooms" name="numRooms"
+                           class="form-control" min="1" max="5" value="1" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="guests" class="form-label">Total Guests</label>
+                    <input type="number" id="guests" name="guests"
+                           class="form-control" min="1" max="6" value="2" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Room Preference <span class="required">*</span>
+                    </label>
+
+                    <div class="mt-2">
+                        <div class="form-check form-check-inline">
+                            <input type="radio" class="form-check-input"
+                                   name="acPreference" value="AC" required>
+                            <label class="form-check-label">AC</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input type="radio" class="form-check-input"
+                                   name="acPreference" value="Non-AC">
+                            <label class="form-check-label">Non-AC</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Include Breakfast <span class="required">*</span>
+                    </label>
+
+                    <div class="mt-2">
+                        <div class="form-check form-check-inline">
+                            <input type="radio" class="form-check-input"
+                                   name="breakfast" value="Yes" required>
+                            <label class="form-check-label">Yes</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input type="radio" class="form-check-input"
+                                   name="breakfast" value="No">
+                            <label class="form-check-label">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="arrivalTime" class="form-label">
+                        Expected Arrival Time
+                    </label>
+                    <input type="time" id="arrivalTime" name="arrivalTime"
+                           class="form-control">
+                </div>
+
+                <div class="col-12">
+                    <label for="specialRequests" class="form-label">
+                        Special Requests
+                    </label>
+                    <textarea id="specialRequests" name="specialRequests"
+                              class="form-control" rows="3"
+                              placeholder="Any additional requirements..."></textarea>
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="text-center mt-4">
+
+                <button type="submit" class="btn btn-reserve">
+                    <i class="bi bi-check-circle"></i>
+                    Reserve Room
+                </button>
+
+                <button type="reset" class="btn btn-outline-secondary ms-2">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Reset
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="footer-text">
+            <i class="bi bi-shield-lock"></i>
+            Your booking information is handled securely.
+        </div>
+
+    </div>
+</div>
 </body>
 </html>
