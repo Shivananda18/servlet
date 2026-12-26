@@ -122,7 +122,7 @@ public class ContactInfoServlet extends GenericServlet {
             String uniqueFileName = UUID.randomUUID() + fileExtension;  // Generate unique filename
 
             Path destination = UPLOAD_DIRECTORY.resolve(uniqueFileName);
-            String file = uniqueFileName+fileName;
+            String file = UPLOAD_DIRECTORY+fileName;
 
             ContactDto contactDto = new ContactDto();
             contactDto.setFirstName(firstName);
