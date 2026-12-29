@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paranormal Investigation Log</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #09090f, #172033, #312044);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-card {
+            max-width: 750px;
+            margin: 40px auto;
+            border: 1px solid #6366f1;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #171b2b;
+            color: white;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #1e3a8a, #6d28d9);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .form-header i {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .form-header h2 {
+            font-weight: bold;
+        }
+
+        .section-title {
+            color: #a5b4fc;
+            font-weight: bold;
+            border-bottom: 1px solid #414b68;
+            padding-bottom: 10px;
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        .form-control {
+            background-color: #252d42;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            padding: 11px;
+        }
+
+        .form-control::placeholder {
+            color: #a1a1aa;
+        }
+
+        .form-control:focus {
+            background-color: #252d42;
+            color: white;
+            border-color: #818cf8;
+            box-shadow: 0 0 0 0.2rem rgba(129, 140, 248, 0.2);
+        }
+
+        .form-check-label {
+            color: #e5e7eb;
+        }
+
+        .form-check-input {
+            background-color: #252d42;
+            border-color: #818cf8;
+        }
+
+        .form-check-input:checked {
+            background-color: #6366f1;
+            border-color: #6366f1;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background: #4338ca;
+            color: white;
+        }
+
+        .reset-btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .card-footer {
+            background: #101525;
+            color: #a1a1aa;
+            border-top: 1px solid #414b68;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card shadow-lg main-card">
+
+        <!-- Header -->
+        <div class="form-header">
+            <i class="bi bi-moon-stars-fill"></i>
+            <h2>Paranormal Investigation Log</h2>
+            <p class="mb-0">
+                Document anomalous readings and spectral activity
+            </p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+
+            <form action="ghostLog" method="POST">
+
+                <!-- Location & Readings -->
+                <h5 class="section-title mt-0">
+                    <i class="bi bi-geo-alt-fill me-2"></i>
+                    Location & Sensor Readings
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label for="location_name" class="form-label">
+                            Location Name
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="location_name"
+                               name="location_name"
+                               placeholder="e.g., Bhangarh Fort / Old Manor"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="emf_reading" class="form-label">
+                            EMF Reading (mG)
+                        </label>
+
+                        <input type="number"
+                               step="0.01"
+                               min="0"
+                               class="form-control"
+                               id="emf_reading"
+                               name="emf_reading"
+                               placeholder="e.g., 4.75"
+                               required>
+                    </div>
+
+                    <div class="col-md-12 mt-3">
+
+                        <label class="form-label d-block">
+                            <i class="bi bi-thermometer-snow me-1"></i>
+                            Cold Spot Detected
+                        </label>
+
+                        <div class="form-check form-check-inline">
+
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="cold_spot_detected"
+                                   id="cold_yes"
+                                   value="Yes"
+                                   required>
+
+                            <label class="form-check-label" for="cold_yes">
+                                Yes
+                            </label>
+
+                        </div>
+
+                        <div class="form-check form-check-inline">
+
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="cold_spot_detected"
+                                   id="cold_no"
+                                   value="No">
+
+                            <label class="form-check-label" for="cold_no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Activity Types -->
+                <h5 class="section-title">
+                    <i class="bi bi-activity me-2"></i>
+                    Observed Activity Types
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-sm-6">
+                        <div class="form-check">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="act_footsteps"
+                                   name="activity_types"
+                                   value="Footsteps">
+
+                            <label class="form-check-label" for="act_footsteps">
+                                <i class="bi bi-person-walking me-1"></i>
+                                Footsteps
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-check">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="act_whispering"
+                                   name="activity_types"
+                                   value="Whispering">
+
+                            <label class="form-check-label" for="act_whispering">
+                                <i class="bi bi-soundwave me-1"></i>
+                                Whispering
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-check">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="act_shadow"
+                                   name="activity_types"
+                                   value="Shadow Figure">
+
+                            <label class="form-check-label" for="act_shadow">
+                                <i class="bi bi-eye me-1"></i>
+                                Shadow Figure
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-check">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="act_moving"
+                                   name="activity_types"
+                                   value="Moving Objects">
+
+                            <label class="form-check-label" for="act_moving">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>
+                                Moving Objects
+                            </label>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="text-center mt-4">
+
+                    <button type="submit" class="btn submit-btn">
+                        <i class="bi bi-journal-check me-2"></i>
+                        Save Investigation Log
+                    </button>
+
+                    <button type="reset"
+                            class="btn btn-outline-light reset-btn ms-2">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="card-footer text-center py-3">
+            <i class="bi bi-shield-check me-1"></i>
+            Paranormal Investigation Registry System
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
