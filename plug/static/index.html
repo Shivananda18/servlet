@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Servlet & JDBC Project Hub</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-card {
+            max-width: 1100px;
+            margin: 40px auto;
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 35px 30px;
+            text-align: center;
+        }
+
+        .form-header h2 {
+            font-weight: bold;
+        }
+
+        .section-title {
+            color: #2563eb;
+            font-weight: bold;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .project-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.15);
+            border-color: #6366f1;
+        }
+
+        .project-icon {
+            font-size: 2.2rem;
+            color: #4f46e5;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 9px 20px;
+        }
+
+        .open-btn:hover {
+            background: #4338ca;
+            color: white;
+        }
+
+        .footer {
+            background: #f8fafc;
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card shadow-lg main-card">
+
+        <!-- Header -->
+        <div class="form-header">
+
+            <h2>
+                <i class="bi bi-code-square"></i>
+                Servlet & JDBC Practice Hub
+            </h2>
+
+            <p class="mb-0">
+                Select a registry form below to submit and store records.
+            </p>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="card-body p-4 p-md-5">
+
+            <h5 class="section-title">
+                <i class="bi bi-grid"></i>
+                Available Forms
+            </h5>
+
+            <div class="row g-4">
+
+                <!-- 1. Time Capsule -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card p-3">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <div class="project-icon mb-2">
+                                <i class="bi bi-hourglass-split"></i>
+                            </div>
+
+                            <h5 class="card-title fw-bold">
+                                1. Time Capsule Vault
+                            </h5>
+
+                            <p class="card-text text-muted small flex-grow-1">
+                                Lock a secret message to be unlocked on a future date.
+                            </p>
+
+                            <a href="TimeCapsule.html"
+                               class="btn open-btn mt-2">
+                                Open Form
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. UFO Sighting -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card p-3">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <div class="project-icon mb-2">
+                                <i class="bi bi-stars"></i>
+                            </div>
+
+                            <h5 class="card-title fw-bold">
+                                2. UFO Sighting Registry
+                            </h5>
+
+                            <p class="card-text text-muted small flex-grow-1">
+                                Log anomalous sightings, craft shapes, and timestamps.
+                            </p>
+
+                            <a href="Sighting%20Registry.html"
+                               class="btn open-btn mt-2">
+                                Open Form
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Retro Arcade -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card p-3">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <div class="project-icon mb-2">
+                                <i class="bi bi-controller"></i>
+                            </div>
+
+                            <h5 class="card-title fw-bold">
+                                3. Arcade Hall of Fame
+                            </h5>
+
+                            <p class="card-text text-muted small flex-grow-1">
+                                Record player initials, coins used, and high scores.
+                            </p>
+
+                            <a href="Retro%20Arcade%20High-Score%20Hall%20of%20Fame.html"
+                               class="btn open-btn mt-2">
+                                Open Form
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Paranormal Investigation -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card p-3">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <div class="project-icon mb-2">
+                                <i class="bi bi-radar"></i>
+                            </div>
+
+                            <h5 class="card-title fw-bold">
+                                4. Paranormal Log
+                            </h5>
+
+                            <p class="card-text text-muted small flex-grow-1">
+                                Track EMF readings, cold spots, and observed ghost activity.
+                            </p>
+
+                            <a href="Paranormal%20Investigation%20Log.html"
+                               class="btn open-btn mt-2">
+                                Open Form
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Cyberware Order -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card p-3">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <div class="project-icon mb-2">
+                                <i class="bi bi-cpu"></i>
+                            </div>
+
+                            <h5 class="card-title fw-bold">
+                                5. Cyberware Order
+                            </h5>
+
+                            <p class="card-text text-muted small flex-grow-1">
+                                Place an implant order and receive a generated order ID.
+                            </p>
+
+                            <a href="cyberOrder.html"
+                               class="btn open-btn mt-2">
+                                Open Form
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Robot Wars -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card p-3">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <div class="project-icon mb-2">
+                                <i class="bi bi-robot"></i>
+                            </div>
+
+                            <h5 class="card-title fw-bold">
+                                7. Robot Wars Entry
+                            </h5>
+
+                            <p class="card-text text-muted small flex-grow-1">
+                                Register combat bots, weight classes, equipment, and entry fees.
+                            </p>
+
+                            <a href="Robot%20Wars%20Entry.html"
+                               class="btn open-btn mt-2">
+                                Open Form
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+
+            <p class="mb-1">
+                <i class="bi bi-code-slash"></i>
+                Servlet & JDBC Practice Hub
+            </p>
+
+            <p class="mb-0">
+                Built for Java Backend Development Practice
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
