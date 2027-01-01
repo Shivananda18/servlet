@@ -22,9 +22,7 @@ public class ArcadeScoreServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest req,
-                          HttpServletResponse resp)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)throws ServletException, IOException {
 
         String playerInitials = req.getParameter("player_initials");
         String arcadeMachine = req.getParameter("arcade_machine");
